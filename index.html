@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Permit to ED Plus — User Journey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1917;background:#f5f4f0;padding:32px 16px}
+.journey-wrap{max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:32px;border:0.5px solid #d9d7cf}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.subtitle{font-size:13px;color:#6b6a65;margin-bottom:24px}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#9b9891;margin-bottom:12px}
+.stepper-nav{display:flex;gap:0;border-bottom:0.5px solid #d9d7cf;margin-bottom:0}
+.step-tab{flex:1;padding:10px 6px 9px;text-align:center;font-size:12px;font-weight:400;color:#9b9891;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;user-select:none;line-height:1.3}
+.step-tab:hover{color:#3d3c39}
+.step-tab.active{color:#1a1917;font-weight:500;border-bottom-color:#1a1917}
+.step-tab .tab-num{font-size:10px;display:block;margin-bottom:2px;opacity:.6}
+.phase-panel{display:none;padding:20px 0 4px}
+.phase-panel.active{display:block}
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.info-card{background:#f5f4f0;border-radius:12px;padding:14px 16px}
+.ic-label{font-size:11px;font-weight:500;color:#9b9891;margin-bottom:6px;letter-spacing:.05em}
+.ic-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.ic-body{font-size:13px;color:#3d3c39;line-height:1.55}
+.friction-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.friction-label{font-size:11px;color:#9b9891;min-width:56px}
+.friction-track{flex:1;height:6px;background:#d9d7cf;border-radius:3px;overflow:hidden}
+.friction-fill{height:100%;border-radius:3px}
+.friction-high{background:#E24B4A}
+.friction-mid{background:#EF9F27}
+.friction-low{background:#639922}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;margin-top:8px}
+.pill-warn{background:#FEF3C7;color:#92400E}
+.pill-ok{background:#D1FAE5;color:#065F46}
+.pill-bad{background:#FEE2E2;color:#991B1B}
+.pill-info{background:#DBEAFE;color:#1E40AF}
+.bullet-list{list-style:none;padding:0}
+.bullet-list li{font-size:13px;color:#3d3c39;line-height:1.5;padding:5px 0;border-bottom:0.5px solid #d9d7cf;display:flex;align-items:flex-start;gap:8px}
+.bullet-list li:last-child{border-bottom:none}
+.bullet-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:#9b9891;flex-shrink:0;margin-top:6px}
+.channel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.channel-card{border-radius:8px;padding:12px;border:0.5px solid #d9d7cf;background:#fff}
+.ch-badge{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:8px}
+.ch-official{background:#DBEAFE;color:#1E3A5F}
+.ch-unofficial{background:#FEE2E2;color:#7F1D1D}
+.ch-item{font-size:12px;color:#3d3c39;line-height:1.45;padding:4px 0;border-bottom:0.5px dashed #d9d7cf}
+.ch-item:last-child{border-bottom:none}
+.ch-outcome{font-size:11px;font-weight:500;margin-top:6px}
+.ch-outcome.resolved{color:#065F46}
+.ch-outcome.unresolved{color:#991B1B}
+.outcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.benefit-card{border-radius:12px;padding:16px;background:#f5f4f0}
+.bc-title{font-size:14px;font-weight:500;margin-bottom:4px}
+.bc-body{font-size:12px;color:#3d3c39;line-height:1.5}
+.advice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.advice-section{border-radius:12px;border:0.5px solid #d9d7cf;padding:14px}
+.as-header{font-size:12px;font-weight:500;margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid #d9d7cf}
+.as-item{font-size:12px;color:#3d3c39;line-height:1.5;padding:5px 0;border-bottom:0.5px dashed #d9d7cf;display:flex;gap:8px;align-items:flex-start}
+.as-item:last-child{border-bottom:none}
+.as-num{font-size:10px;font-weight:500;color:#9b9891;min-width:16px;margin-top:2px}
+.quote-block{border-left:2px solid #d9d7cf;padding:10px 14px;margin:14px 0;font-size:13px;font-style:italic;color:#6b6a65;line-height:1.55}
+.nav-row{display:flex;gap:8px;margin-top:16px}
+button{font-family:inherit;font-size:13px;padding:8px 14px;border:0.5px solid #d9d7cf;border-radius:8px;background:#fff;cursor:pointer;color:#1a1917}
+button:hover{background:#f5f4f0}
+svg text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.arr{stroke:#888780;stroke-width:1.5;fill:none}
+.th{font-size:14px;font-weight:500;fill:#1a1917}
+.ts{font-size:12px;fill:#6b6a65}
+</style>
+</head>
+<body>
+<div class="journey-wrap">
+  <h1>Work Permit → ED Plus Visa</h1>
+  <p class="subtitle">MBA student user journey · 5-phase case study · Thailand</p>
+
+  <div class="section-label">Click through each phase</div>
+
+  <div class="stepper-nav">
+    <div class="step-tab active" onclick="showPhase(0)"><span class="tab-num">Phase 1</span>Terminology</div>
+    <div class="step-tab" onclick="showPhase(1)"><span class="tab-num">Phase 2</span>Referral loop</div>
+    <div class="step-tab" onclick="showPhase(2)"><span class="tab-num">Phase 3</span>Escalation</div>
+    <div class="step-tab" onclick="showPhase(3)"><span class="tab-num">Phase 4</span>Vientiane</div>
+    <div class="step-tab" onclick="showPhase(4)"><span class="tab-num">Phase 5</span>Outcome</div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase-panel active" id="p0">
+    <div class="phase-grid">
+      <div class="info-card">
+        <div class="ic-label">Trigger</div>
+        <div class="ic-title">Professional contract ends</div>
+        <div class="ic-body">Student transitions from employment to full-time MBA candidacy, requiring a visa reclassification to maintain lawful residence in Thailand.</div>
+        <span class="pill pill-info">→ Visa change required</span>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">Core problem</div>
+        <div class="ic-title">ED vs ED Plus — used interchangeably</div>
+        <div class="ic-body">Staff combine two legally distinct visa categories, leaving the student unaware of the material benefits the Plus status confers.</div>
+        <div class="friction-bar">
+          <span class="friction-label">Friction</span>
+          <div class="friction-track"><div class="friction-fill friction-mid" style="width:55%"></div></div>
+        </div>
+        <span class="pill pill-warn">⚠ Information gap</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">What ED Plus actually offers (not disclosed at this stage)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+        <div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:3px">No re-entry permit needed</div>
+          <div style="font-size:12px;color:#3d3c39">Leave and return to Thailand freely, standard ED holders must buy a permit each trip.</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:500;margin-bottom:3px">1-year job-seeking window</div>
+          <div style="font-size:12px;color:#3d3c39">Stay legally for 12 months after graduation to seek employment without immediate visa conversion.</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row"><button onclick="showPhase(1)">Next: the referral loop →</button></div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase-panel" id="p1">
+    <div class="phase-grid">
+      <div class="info-card">
+        <div class="ic-label">What the student asked</div>
+        <ul class="bullet-list" style="margin-top:4px">
+          <li>Which visa sub-type applies to my situation?</li>
+          <li>What documents does the university need to provide?</li>
+          <li>Can I apply regionally, not from my home country?</li>
+          <li>What is the correct application sequence?</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">What the university responded</div>
+        <ul class="bullet-list" style="margin-top:4px">
+          <li>Generic links to consulate website</li>
+          <li>No direct answers to procedural questions</li>
+          <li>No clarification on regional eligibility</li>
+          <li>No escalation path offered</li>
+        </ul>
+        <div class="friction-bar" style="margin-top:10px">
+          <span class="friction-label">Friction</span>
+          <div class="friction-track"><div class="friction-fill friction-high" style="width:92%"></div></div>
+        </div>
+        <span class="pill pill-bad">✕ Max friction</span>
+      </div>
+    </div>
+    <div class="quote-block">Specific procedural questions were met with automated-style redirections. For a student navigating a high-stakes legal transition, this is the institutional equivalent of a dead end.</div>
+  <div class="info-card">
+      <div class="ic-label">The referral loop — what kept repeating</div>
+      <div style="margin-top:12px">
+        <svg width="100%" viewBox="0 0 680 310" style="display:block" role="img" aria-label="Flowchart showing the referral loop: student asks, staff say check website, student checks and gets a partial document list but no context, student returns with more questions, staff say check website again, loop repeats">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+ 
+          <!-- Step 1: Student asks -->
+          <rect x="40" y="20" width="148" height="56" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#2C2C2A" x="114" y="43" text-anchor="middle" dominant-baseline="central">Student asks</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#5F5E5A" x="114" y="61" text-anchor="middle" dominant-baseline="central">What visa? What docs?</text>
+ 
+          <!-- Arrow right to staff -->
+          <line x1="188" y1="48" x2="216" y2="48" stroke="#888780" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+ 
+          <!-- Step 2: Staff respond -->
+          <rect x="218" y="20" width="148" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#712B13" x="292" y="43" text-anchor="middle" dominant-baseline="central">Staff respond</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#993C1D" x="292" y="61" text-anchor="middle" dominant-baseline="central">Just check the website</text>
+ 
+          <!-- Arrow right to consulate -->
+          <line x1="366" y1="48" x2="394" y2="48" stroke="#888780" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+ 
+          <!-- Step 3: Checks consulate site -->
+          <rect x="396" y="20" width="148" height="56" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#2C2C2A" x="470" y="43" text-anchor="middle" dominant-baseline="central">Checks website</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#5F5E5A" x="470" y="61" text-anchor="middle" dominant-baseline="central">Gets a document list</text>
+ 
+          <!-- Arrow down from consulate box -->
+          <line x1="470" y1="76" x2="470" y2="108" stroke="#888780" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+ 
+          <!-- Step 4: The confusion / "ok but now what" box -->
+          <rect x="296" y="110" width="348" height="72" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#412402" x="470" y="132" text-anchor="middle" dominant-baseline="central">Ok but... now what?</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#633806" x="470" y="150" text-anchor="middle" dominant-baseline="central">Docs listed — no sequence, no eligibility info,</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#633806" x="470" y="166" text-anchor="middle" dominant-baseline="central">no clarity on what the uni needs to provide</text>
+ 
+          <!-- Arrow left from confusion box to "returns" -->
+          <line x1="296" y1="146" x2="228" y2="146" stroke="#888780" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+ 
+          <!-- Step 5: Returns to university -->
+          <rect x="40" y="118" width="186" height="56" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#2C2C2A" x="133" y="141" text-anchor="middle" dominant-baseline="central">Returns to university</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#5F5E5A" x="133" y="159" text-anchor="middle" dominant-baseline="central">With follow-up questions</text>
+ 
+          <!-- Arrow down to same response -->
+          <line x1="133" y1="174" x2="133" y2="206" stroke="#888780" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+ 
+          <!-- Step 6: Same response again -->
+          <rect x="40" y="208" width="186" height="56" rx="8" fill="#FAECE7" stroke="#D85A30" stroke-width="0.5"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="13" font-weight="500" fill="#712B13" x="133" y="231" text-anchor="middle" dominant-baseline="central">Same response</text>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#993C1D" x="133" y="249" text-anchor="middle" dominant-baseline="central">Check the website again</text>
+ 
+          <!-- Dashed loop arrow back to top -->
+          <path d="M226 236 L258 236 L258 8 L114 8 L114 20" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#888780" x="263" y="128" text-anchor="start">loop repeats</text>
+ 
+          <!-- Bottom caption -->
+          <text font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="11" fill="#888780" x="340" y="298" text-anchor="middle">Student gains partial info but no actionable next step — loop continues until escalation</text>
+        </svg>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button onclick="showPhase(0)">← Back</button>
+      <button onclick="showPhase(2)">Next: escalation →</button>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase-panel" id="p2">
+    <div class="phase-grid">
+      <div class="info-card">
+        <div class="ic-label">Obstacles at staff level</div>
+        <ul class="bullet-list" style="margin-top:4px">
+          <li>Multiple on-campus visits required before any progress</li>
+          <li>Extended wait times for administrative signatures.</li>
+          <li>Staff insisted application must be from home country (factually incorrect)</li>
+        </ul>
+        <span class="pill pill-bad">⚠ Home country myth</span>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">The turning point</div>
+        <div class="ic-title">Director of Student Affairs intervenes</div>
+        <div class="ic-body">A direct meeting with the Director successfully overrode initial guidance provided by staff. During this session, authorisation was granted to apply from a third country rather than one's home country.</div>
+        <div class="friction-bar" style="margin-top:10px">
+          <span class="friction-label">After</span>
+          <div class="friction-track"><div class="friction-fill friction-low" style="width:25%"></div></div>
+        </div>
+        <span class="pill pill-ok">✓ Authorized application via third-country consulate</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Escalation path — what actually worked</div>
+      <div style="margin-top:10px">
+        <svg width="100%" viewBox="0 0 640 88" style="display:block">
+          <defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <rect x="10" y="22" width="140" height="44" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.5"/>
+          <text class="th" x="80" y="38" text-anchor="middle" dominant-baseline="central" fill="#991B1B">Gov. Relations</text>
+          <text class="ts" x="80" y="57" text-anchor="middle" dominant-baseline="central" fill="#991B1B">Unresolved</text>
+          <line x1="150" y1="44" x2="178" y2="44" class="arr" marker-end="url(#ar3)"/>
+          <rect x="180" y="22" width="130" height="44" rx="8" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.5"/>
+          <text class="th" x="245" y="38" text-anchor="middle" dominant-baseline="central" fill="#991B1B">Legal Office</text>
+          <text class="ts" x="245" y="57" text-anchor="middle" dominant-baseline="central" fill="#991B1B">Gatekeeping</text>
+          <line x1="310" y1="44" x2="338" y2="44" class="arr" marker-end="url(#ar3)"/>
+          <rect x="340" y="22" width="155" height="44" rx="8" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.5"/>
+          <text class="th" x="417" y="38" text-anchor="middle" dominant-baseline="central" fill="#1E3A5F">Director meeting</text>
+          <text class="ts" x="417" y="57" text-anchor="middle" dominant-baseline="central" fill="#1E3A5F">One session, resolved</text>
+          <line x1="495" y1="44" x2="523" y2="44" class="arr" marker-end="url(#ar3)"/>
+          <rect x="525" y="22" width="100" height="44" rx="8" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.5"/>
+          <text class="th" x="575" y="38" text-anchor="middle" dominant-baseline="central" fill="#065F46">Docs ready</text>
+          <text class="ts" x="575" y="57" text-anchor="middle" dominant-baseline="central" fill="#065F46">Authorised</text>
+        </svg>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button onclick="showPhase(1)">← Back</button>
+      <button onclick="showPhase(3)">Next: Vientiane →</button>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase-panel" id="p3">
+    <div class="phase-grid">
+      <div class="info-card">
+        <div class="ic-label">Application site</div>
+        <div class="ic-title">Thai consulate, Vientiane, Laos</div>
+        <div class="ic-body">After online submission on Thai E-Visa website was completed, travelling in-person to the consulate was mandatory to submit payment and application.</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-label">On-the-ground friction</div>
+        <ul class="bullet-list" style="margin-top:4px">
+          <li>Family member used as phone proxy to reach university</li>
+          <li>University guidance on E-Visa sub-category was ambiguous</li>
+          <li>Student relied on community groups for the final call</li>
+        </ul>
+        <div class="friction-bar" style="margin-top:8px">
+          <span class="friction-label">Friction</span>
+          <div class="friction-track"><div class="friction-fill friction-mid" style="width:60%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="channel-grid">
+      <div class="channel-card">
+        <div class="ch-badge ch-official">Official channels</div>
+        <div class="ch-item">Thai consulate (in-person)</div>
+        <div class="ch-item">University -> via family phone proxy</div>
+        <div class="ch-item">E-Visa online portal</div>
+        <div class="ch-outcome unresolved">✕ Guidance incomplete on sub-category</div>
+      </div>
+      <div class="channel-card">
+        <div class="ch-badge ch-unofficial">Unofficial channels</div>
+        <div class="ch-item">Expat / student community groups</div>
+        <div class="ch-item">Peer-to-peer student networks</div>
+        <div class="ch-item">Crowdsourced forum threads</div>
+        <div class="ch-outcome resolved">✓ Sufficient to proceed</div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button onclick="showPhase(2)">← Back</button>
+      <button onclick="showPhase(4)">Next: outcome →</button>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="phase-panel" id="p4">
+    <div class="section-label" style="margin-bottom:12px">ED Plus approved — what this unlocks</div>
+    <div class="outcome-grid">
+      <div class="benefit-card">
+        <div class="bc-title">✈ No re-entry permit</div>
+        <div class="bc-body">Travel abroad and return to Thailand freely throughout the degree. No per-trip permit required, unlike standard ED holders.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="bc-title">💼 1-year job-seeking window</div>
+        <div class="bc-body">After graduation, a full year of lawful residence to pursue employment before needing to convert to a work-based visa.</div>
+      </div>
+    </div>
+    <div class="advice-grid">
+      <div class="advice-section">
+        <div class="as-header" style="color:#991B1B">Student advice</div>
+        <div class="as-item"><span class="as-num">1</span><span>Ask explicitly: is this ED or ED Plus? Don't assume staff know the difference.</span></div>
+        <div class="as-item"><span class="as-num">2</span><span>If told you must apply from your home country, ask for elaboration.</span></div>
+        <div class="as-item"><span class="as-num">3</span><span>Before travelling to the consulate, set up a backup communication plan.</span></div>
+      </div>
+      <div class="advice-section">
+        <div class="as-header" style="color:#065F46">For universities</div>
+        <div class="as-item"><span class="as-num">1</span><span>Create a clear ED vs ED Plus guide for all student-facing staff.</span></div>
+        <div class="as-item"><span class="as-num">3</span><span>Replace consulate-link responses with an institution-specific FAQ.</span></div>
+        <div class="as-item"><span class="as-num">4</span><span>Establish a formal communication channel to ensure all staff receive accurate, up-to-date information regarding application eligibility.</span></div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button onclick="showPhase(3)">← Back</button>
+      <button onclick="showPhase(0)">Restart from phase 1 →</button>
+    </div>
+  </div>
+
+</div>
+<script>
+function showPhase(i){
+  document.querySelectorAll('.step-tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+  document.querySelectorAll('.phase-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+}
+</script>
+</body>
+</html>
